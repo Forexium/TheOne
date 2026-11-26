@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yon Private</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #08080c;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+header {
+    width: 100%;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 9%;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+.discord {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 18px;
+    background: #5865F2;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.discord:hover {
+    background: #4752c4;
+    transform: translateY(-2px);
+}
+
+.discord svg {
+    width: 19px;
+    fill: white;
+}
+
+.hero {
+    min-height: 610px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    position: relative;
+}
+
+.glow {
+    position: absolute;
+    width: 450px;
+    height: 300px;
+    background: #7954e8;
+    filter: blur(150px);
+    opacity: 0.16;
+    top: 100px;
+    pointer-events: none;
+}
+
+.tag {
+    border: 1px solid rgba(167,139,250,0.3);
+    background: rgba(167,139,250,0.08);
+    color: #bba6ff;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 76px);
+    font-weight: 800;
+    letter-spacing: -4px;
+    line-height: 1.1;
+}
+
+.hero h1 span {
+    color: #a78bfa;
+}
+
+.hero p {
+    color: #92929e;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 550px;
+    margin-top: 23px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.button {
+    padding: 14px 23px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.primary {
+    background: #a78bfa;
+    color: #08080c;
+}
+
+.primary:hover {
+    background: #c4b5fd;
+    transform: translateY(-3px);
+}
+
+.secondary {
+    border: 1px solid #30303a;
+    color: white;
+}
+
+.secondary:hover {
+    border-color: #a78bfa;
+}
+
+section {
+    padding: 75px 9%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    letter-spacing: -1px;
+}
+
+.section-title p {
+    color: #858590;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.card {
+    background: #101016;
+    border: 1px solid #20202a;
+    padding: 27px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    border-color: #8061d5;
+    transform: translateY(-5px);
+}
+
+.icon {
+    width: 43px;
+    height: 43px;
+    background: rgba(167,139,250,0.12);
+    color: #bba6ff;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    margin-bottom: 22px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 11px;
+}
+
+.card p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #858590;
+}
+
+.about {
+    background: #0d0d13;
+    text-align: center;
+    border-top: 1px solid #1c1c25;
+    border-bottom: 1px solid #1c1c25;
+}
+
+.about h2 {
+    font-size: 30px;
+    margin-bottom: 17px;
+}
+
+.about p {
+    color: #92929e;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: auto;
+}
+
+.creator {
+    color: #bba6ff;
+    font-weight: 700;
+}
+
+footer {
+    padding: 30px 9%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #666672;
+    font-size: 12px;
+}
+
+footer span {
+    color: #a78bfa;
+}
+
+@media(max-width: 800px) {
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        padding: 0 5%;
+    }
+
+    section {
+        padding: 65px 5%;
+    }
+}
+
+@media(max-width: 550px) {
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 230px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">YON<span>.</span></div>
+
+    <a href="https://discord.gg/G6Rph5BWnk" class="discord" target="_blank">
+        <svg viewBox="0 0 24 24">
+            <path d="M19.73 5.1A18.3 18.3 0 0 0 15.2 3.7l-.56 1.14a16.9 16.9 0 0 0-5.28 0L8.8 3.7a18.3 18.3 0 0 0-4.53 1.4C1.4 9.3.62 13.4 1.01 17.45a18.4 18.4 0 0 0 5.56 2.8l1.2-1.96c-.66-.24-1.29-.54-1.88-.9l.46-.36c3.62 1.68 7.55 1.68 11.12 0l.47.36c-.6.36-1.23.66-1.9.9l1.2 1.96a18.4 18.4 0 0 0 5.56-2.8c.46-4.7-.78-8.76-3.07-12.35ZM8.5 14.75c-1.1 0-2-.99-2-2.2s.88-2.2 2-2.2 2 .99 2 2.2-.9 2.2-2 2.2Zm7 0c-1.1 0-2-.99-2-2.2s.88-2.2 2-2.2 2 .99 2 2.2-.9 2.2-2 2.2Z"/>
+        </svg>
+        Discord
+    </a>
+</header>
+
+<div class="hero">
+    <div class="glow"></div>
+
+    <div class="tag">✦ INTRODUCING YON PRIVATE</div>
+
+    <h1>Precision.<br><span>Without Limits.</span></h1>
+
+    <p>
+        Introducing Yon Private — a premium QBA experience
+        designed to stand above the competition.
+        Developed by Yon with a focus on performance and innovation.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#features" class="button primary">Explore Features</a>
+        <a href="YOUR_DISCORD_INVITE" class="button secondary">Join Discord ↗</a>
+    </div>
+</div>
+
+<section id="features">
+    <div class="section-title">
+        <h2>Built Different.</h2>
+        <p>Explore what makes Yon Private stand out.</p>
+    </div>
+
+    <div class="features">
+
+        <div class="card">
+            <div class="icon">⌁</div>
+            <h3>Mag Enhancers</h3>
+            <p>Advanced magnetic enhancement features designed for a more refined QBA experience.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">↔</div>
+            <h3>Auto Side Tech</h3>
+            <p>Automated side-tech functionality built into the Yon Private experience.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">◈</div>
+            <h3>Auto Angle</h3>
+            <p>Angle-based features designed to provide additional control and precision.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">◎</div>
+            <h3>Reel Enhancers</h3>
+            <p>Additional reel enhancement options for an improved overall experience.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">⌘</div>
+            <h3>Ping-Based Features</h3>
+            <p>Features built around ping-based functionality and connection conditions.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">✦</div>
+            <h3>Continuous Development</h3>
+            <p>A project created with attention to detail and a focus on continued improvement.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="about">
+    <h2>Created by <span class="creator">Yon.</span></h2>
+    <p>
+        Yon Private is developed by the individual known as Yon.
+        With a focus on quality, performance, and unique features,
+        the project aims to deliver a QBA experience that stands apart
+        from alternatives such as Yuna and Aki+ as it's simply just better.
+    </p>
+</section>
+
+<footer>
+    <div>© 2026 <span>YON PRIVATE</span>. All rights reserved.</div>
+    <div>Designed with precision.</div>
+</footer>
+
+</body>
+</html>
